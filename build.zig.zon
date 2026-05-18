@@ -1,0 +1,38 @@
+.{
+    .name = .freertos_kernel,
+    // SemVer 2.0.0: `<package>+<upstream-kernel>`. The leading triple
+    // is the package's own version (bindings, build helper, port
+    // catalog); the `+...` build-metadata suffix records which
+    // FreeRTOS-Kernel tag `freertos_kernel_upstream` pins to. Bump
+    // the leading triple for package changes; bump the suffix when
+    // the upstream pin moves.
+    .version = "1.0.0+11.3.0",
+    .fingerprint = 0xde5f23cbbe4fee94,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .freertos_kernel_upstream = .{
+            .url = "git+https://github.com/FreeRTOS/FreeRTOS-Kernel.git#V11.3.0",
+            .hash = "N-V-__8AAMH8NQE-GCgtAvKVXhTxeQQ-ot5LROtpFWO2eOmV",
+        },
+        .freertos_partner_ports = .{
+            .url = "git+https://github.com/FreeRTOS/FreeRTOS-Kernel-Partner-Supported-Ports.git?ref=main#48534e1afa536a965a5db6e75ef1a1fa327ea32f",
+            .hash = "N-V-__8AAMlTDADMrRNTwJAVpniFmNNxDBhN2Y0MyGB1J6V4",
+        },
+        .freertos_community_ports = .{
+            .url = "git+https://github.com/FreeRTOS/FreeRTOS-Kernel-Community-Supported-Ports.git?ref=main#fa8a1ce2ef8b242eaf8fe0ea0915d94f88e4f3e8",
+            .hash = "N-V-__8AABQbHgBicVuWFzNE4fJPgQ1l5RGM1OkMmT8ZGBcz",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "validate_package.zig",
+        "src",
+        "config",
+        "freestanding-shims",
+        "tools",
+        "example",
+        "README.md",
+        "LICENSE",
+    },
+}

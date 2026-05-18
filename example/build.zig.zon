@@ -1,0 +1,15 @@
+.{
+    .name = .freertos_example,
+    .version = "0.0.0",
+    .fingerprint = 0x23dd777ee5a05270,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .freertos_kernel = .{ .path = ".." },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+    },
+}
